@@ -8,6 +8,8 @@
   },
   "scripts": {
     "check": "node src/check-scenario.mjs fixtures/scenario.json",
+    "report": "node src/run-case.mjs fixtures/cases/case-a.json fixtures/cases/case-b.json",
+    "demo": "node src/demo-simulator.mjs",
     "test": "node --test"
   }
 }

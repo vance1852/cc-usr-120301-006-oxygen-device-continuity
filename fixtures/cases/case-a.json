@@ -1,0 +1,392 @@
+{
+  "caseId": "case-a-zhang",
+  "asOf": "2026-12-12T12:00:00.000Z",
+  "currency": "CNY",
+  "ratePerHour": 15,
+  "description": "患者张某：离线缓存补传、未确认设置变更、保养逾期、耗材到期与电源中断。所有数据均为本地合成。",
+  "actors": [
+    { "actorId": "actor-tech-1", "role": "device_technician", "label": "技师 1" },
+    { "actorId": "actor-coord-1", "role": "care_coordinator", "label": "随访员 1" },
+    { "actorId": "actor-patient-1", "role": "patient", "label": "患者张某" }
+  ],
+  "patients": [{ "patientId": "patient-zhang", "label": "合成患者张某" }],
+  "devices": [
+    {
+      "deviceId": "device-a1",
+      "kind": "oxygen_concentrator",
+      "epoch": "a1-epoch-1",
+      "registeredAt": "2026-11-20T08:00:00.000Z",
+      "selfTestValidHours": 72,
+      "maintenanceIntervalDays": 20,
+      "lastMaintenanceAt": "2026-11-25T08:00:00.000Z"
+    },
+    {
+      "deviceId": "device-a2",
+      "kind": "backup_concentrator",
+      "epoch": "a2-epoch-1",
+      "registeredAt": "2026-11-20T08:05:00.000Z",
+      "selfTestValidHours": 72,
+      "maintenanceIntervalDays": 30
+    }
+  ],
+  "plans": [
+    {
+      "planId": "plan-a-1",
+      "patientId": "patient-zhang",
+      "segments": [
+        {
+          "startAt": "2026-12-10T00:00:00.000Z",
+          "endAt": "2026-12-11T00:00:00.000Z",
+          "minFlowLpm": 1,
+          "maxFlowLpm": 3,
+          "minConcentrationPct": 90,
+          "maxConcentrationPct": 96
+        },
+        {
+          "startAt": "2026-12-11T00:00:00.000Z",
+          "endAt": null,
+          "minFlowLpm": 2,
+          "maxFlowLpm": 4,
+          "minConcentrationPct": 91,
+          "maxConcentrationPct": 95
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    { "patientId": "patient-zhang", "deviceId": "device-a1", "role": "primary", "startAt": "2026-12-10T00:00:00.000Z", "endAt": null },
+    { "patientId": "patient-zhang", "deviceId": "device-a2", "role": "backup", "startAt": "2026-12-10T00:00:00.000Z", "endAt": null }
+  ],
+  "consumables": [
+    {
+      "consumableId": "consumable-a1-filter-1",
+      "deviceId": "device-a1",
+      "kind": "intake_filter",
+      "installedAt": "2026-12-10T00:00:00.000Z",
+      "expireAt": "2026-12-11T12:00:00.000Z"
+    }
+  ],
+  "windows": [
+    {
+      "windowId": "window-a-day1",
+      "patientId": "patient-zhang",
+      "startAt": "2026-12-10T00:00:00.000Z",
+      "endAt": "2026-12-11T00:00:00.000Z",
+      "prescribedHours": 10,
+      "ratePerHour": 15
+    },
+    {
+      "windowId": "window-a-day2",
+      "patientId": "patient-zhang",
+      "startAt": "2026-12-11T00:00:00.000Z",
+      "endAt": "2026-12-12T00:00:00.000Z",
+      "prescribedHours": 10,
+      "ratePerHour": 15
+    }
+  ],
+  "followUps": [
+    { "followUpId": "fu-a-1", "patientId": "patient-zhang", "dueAt": "2026-12-11T10:00:00.000Z" },
+    { "followUpId": "fu-a-2", "patientId": "patient-zhang", "dueAt": "2026-12-13T10:00:00.000Z" }
+  ],
+  "events": [
+    {
+      "envelopeId": "a-env-001",
+      "messageId": "a-msg-001",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-tech-1",
+      "operation": "delivery",
+      "sequence": 1,
+      "observedAt": "2026-12-10T08:00:00.000Z",
+      "receivedAt": "2026-12-10T08:00:10.000Z",
+      "payload": { "patientId": "patient-zhang" }
+    },
+    {
+      "envelopeId": "a-env-002",
+      "messageId": "a-msg-002",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-tech-1",
+      "operation": "self_test",
+      "sequence": 2,
+      "observedAt": "2026-12-10T08:10:00.000Z",
+      "receivedAt": "2026-12-10T08:10:10.000Z",
+      "payload": { "pass": true, "concentrationPct": 93, "flowLpm": 2, "risk": "none" }
+    },
+    {
+      "envelopeId": "a-env-003",
+      "messageId": "a-msg-003",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-tech-1",
+      "operation": "setting_reported",
+      "sequence": 3,
+      "observedAt": "2026-12-10T08:15:00.000Z",
+      "receivedAt": "2026-12-10T08:15:10.000Z",
+      "payload": { "flowLpm": 2, "concentrationPct": 93, "contractVersion": "v1" }
+    },
+    {
+      "envelopeId": "a-env-004",
+      "messageId": "a-msg-004",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-coord-1",
+      "operation": "setting_confirmed",
+      "sequence": 4,
+      "observedAt": "2026-12-10T08:20:00.000Z",
+      "receivedAt": "2026-12-10T08:20:10.000Z",
+      "payload": { "patientId": "patient-zhang", "flowLpm": 2, "concentrationPct": 93, "withinPlan": true }
+    },
+    {
+      "envelopeId": "a-env-005",
+      "messageId": "a-msg-005",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-patient-1",
+      "operation": "usage_increment",
+      "sequence": 5,
+      "observedAt": "2026-12-10T12:00:00.000Z",
+      "receivedAt": "2026-12-10T12:00:30.000Z",
+      "payload": {
+        "patientId": "patient-zhang",
+        "startAt": "2026-12-10T09:00:00.000Z",
+        "endAt": "2026-12-10T12:00:00.000Z",
+        "minutes": 180,
+        "totalHours": 3
+      }
+    },
+    {
+      "envelopeId": "a-env-006",
+      "messageId": "a-msg-006",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-patient-1",
+      "operation": "device_offline",
+      "sequence": 6,
+      "observedAt": "2026-12-10T14:00:00.000Z",
+      "receivedAt": "2026-12-10T14:00:30.000Z",
+      "payload": { "patientId": "patient-zhang", "reason": "connection_lost" }
+    },
+    {
+      "envelopeId": "a-env-007",
+      "messageId": "a-msg-007",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-patient-1",
+      "operation": "usage_increment",
+      "sequence": 7,
+      "observedAt": "2026-12-10T17:00:00.000Z",
+      "receivedAt": "2026-12-10T18:05:00.000Z",
+      "payload": {
+        "patientId": "patient-zhang",
+        "startAt": "2026-12-10T14:00:00.000Z",
+        "endAt": "2026-12-10T17:00:00.000Z",
+        "minutes": 180,
+        "totalHours": 6
+      }
+    },
+    {
+      "envelopeId": "a-env-008",
+      "messageId": "a-msg-008",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-patient-1",
+      "operation": "device_online",
+      "sequence": 8,
+      "observedAt": "2026-12-10T18:00:00.000Z",
+      "receivedAt": "2026-12-10T18:05:00.000Z",
+      "payload": { "patientId": "patient-zhang", "reason": "connection_restored" }
+    },
+    {
+      "envelopeId": "a-env-009",
+      "messageId": "a-msg-009",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-patient-1",
+      "operation": "usage_increment",
+      "sequence": 9,
+      "observedAt": "2026-12-10T21:00:00.000Z",
+      "receivedAt": "2026-12-10T21:00:30.000Z",
+      "payload": {
+        "patientId": "patient-zhang",
+        "startAt": "2026-12-10T18:00:00.000Z",
+        "endAt": "2026-12-10T21:00:00.000Z",
+        "minutes": 180,
+        "totalHours": 9
+      }
+    },
+    {
+      "envelopeId": "a-env-010",
+      "messageId": "a-msg-010",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-tech-1",
+      "operation": "setting_reported",
+      "sequence": 10,
+      "observedAt": "2026-12-11T08:00:00.000Z",
+      "receivedAt": "2026-12-11T08:00:10.000Z",
+      "payload": { "flowLpm": 5, "concentrationPct": 93, "contractVersion": "v2" }
+    },
+    {
+      "envelopeId": "a-env-011",
+      "messageId": "a-msg-011",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-patient-1",
+      "operation": "usage_increment",
+      "sequence": 11,
+      "observedAt": "2026-12-11T10:00:00.000Z",
+      "receivedAt": "2026-12-11T10:00:30.000Z",
+      "payload": {
+        "patientId": "patient-zhang",
+        "startAt": "2026-12-11T08:00:00.000Z",
+        "endAt": "2026-12-11T10:00:00.000Z",
+        "minutes": 120,
+        "totalHours": 11
+      }
+    },
+    {
+      "envelopeId": "a-env-012",
+      "messageId": "a-msg-012",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-coord-1",
+      "operation": "setting_confirmed",
+      "sequence": 12,
+      "observedAt": "2026-12-11T10:30:00.000Z",
+      "receivedAt": "2026-12-11T10:30:10.000Z",
+      "payload": { "patientId": "patient-zhang", "flowLpm": 5, "concentrationPct": 93, "withinPlan": false }
+    },
+    {
+      "envelopeId": "a-env-013",
+      "messageId": "a-msg-013",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-patient-1",
+      "operation": "power_interrupted",
+      "sequence": 13,
+      "observedAt": "2026-12-11T11:00:00.000Z",
+      "receivedAt": "2026-12-11T11:00:30.000Z",
+      "payload": { "patientId": "patient-zhang", "reason": "mains_lost" }
+    },
+    {
+      "envelopeId": "a-env-014",
+      "messageId": "a-msg-014",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-patient-1",
+      "operation": "power_restored",
+      "sequence": 14,
+      "observedAt": "2026-12-11T13:00:00.000Z",
+      "receivedAt": "2026-12-11T13:00:30.000Z",
+      "payload": { "patientId": "patient-zhang", "reason": "mains_restored" }
+    },
+    {
+      "envelopeId": "a-env-015",
+      "messageId": "a-msg-015",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-patient-1",
+      "operation": "usage_increment",
+      "sequence": 15,
+      "observedAt": "2026-12-11T16:00:00.000Z",
+      "receivedAt": "2026-12-11T16:00:30.000Z",
+      "payload": {
+        "patientId": "patient-zhang",
+        "startAt": "2026-12-11T13:00:00.000Z",
+        "endAt": "2026-12-11T16:00:00.000Z",
+        "minutes": 180,
+        "totalHours": 14
+      }
+    },
+    {
+      "envelopeId": "a-env-016",
+      "messageId": "a-msg-016",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-tech-1",
+      "operation": "consumable_installed",
+      "sequence": 16,
+      "observedAt": "2026-12-11T16:30:00.000Z",
+      "receivedAt": "2026-12-11T16:30:10.000Z",
+      "payload": {
+        "patientId": "patient-zhang",
+        "consumableId": "consumable-a1-filter-2",
+        "kind": "intake_filter",
+        "expireAt": "2026-12-13T12:00:00.000Z"
+      }
+    },
+    {
+      "envelopeId": "a-env-017",
+      "messageId": "a-msg-017",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-patient-1",
+      "operation": "usage_increment",
+      "sequence": 17,
+      "observedAt": "2026-12-11T20:00:00.000Z",
+      "receivedAt": "2026-12-11T20:00:30.000Z",
+      "payload": {
+        "patientId": "patient-zhang",
+        "startAt": "2026-12-11T16:30:00.000Z",
+        "endAt": "2026-12-11T20:00:00.000Z",
+        "minutes": 210,
+        "totalHours": 17.5
+      }
+    },
+    {
+      "envelopeId": "a-env-018",
+      "messageId": "a-msg-018",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-coord-1",
+      "operation": "follow_up_recorded",
+      "sequence": 18,
+      "observedAt": "2026-12-11T10:20:00.000Z",
+      "receivedAt": "2026-12-11T10:20:10.000Z",
+      "payload": { "patientId": "patient-zhang", "followUpId": "fu-a-1", "summary": "电话随访，患者主诉夜间使用正常" }
+    },
+    {
+      "envelopeId": "a-env-019",
+      "messageId": "a-msg-019",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-coord-1",
+      "operation": "window_settled",
+      "sequence": 19,
+      "observedAt": "2026-12-11T09:00:00.000Z",
+      "receivedAt": "2026-12-11T09:00:10.000Z",
+      "payload": { "patientId": "patient-zhang", "windowId": "window-a-day1" }
+    },
+    {
+      "envelopeId": "a-env-020",
+      "messageId": "a-msg-007",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-patient-1",
+      "operation": "usage_increment",
+      "sequence": 20,
+      "observedAt": "2026-12-10T17:00:00.000Z",
+      "receivedAt": "2026-12-10T18:20:00.000Z",
+      "payload": {
+        "patientId": "patient-zhang",
+        "startAt": "2026-12-10T14:00:00.000Z",
+        "endAt": "2026-12-10T17:00:00.000Z",
+        "minutes": 180,
+        "totalHours": 6
+      }
+    },
+    {
+      "envelopeId": "a-env-021",
+      "messageId": "a-msg-021",
+      "deviceId": "device-a1",
+      "deviceEpoch": "a1-epoch-1",
+      "reportedBy": "actor-patient-1",
+      "operation": "meter_reading",
+      "sequence": 21,
+      "observedAt": "2026-12-11T20:05:00.000Z",
+      "receivedAt": "2026-12-11T20:05:30.000Z",
+      "payload": { "patientId": "patient-zhang", "totalHours": 17.5 }
+    }
+  ]
+}
